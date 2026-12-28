@@ -13,6 +13,7 @@ Community [Agent Skills](https://agentskills.io/) for building full-stack Rust w
 | [`skills/leptos-axum-auth/SKILL.md`](skills/leptos-axum-auth/SKILL.md) | You add cookie login/sessions, protect SSR pages and API routes, or review auth security. |
 | [`skills/axum-turnstile/SKILL.md`](skills/axum-turnstile/SKILL.md) | You add Cloudflare Turnstile or another server-verified captcha before email, login, or registration. |
 | [`skills/axum-rate-limit/SKILL.md`](skills/axum-rate-limit/SKILL.md) | You add per-IP, per-email, or global limits for login, OTP, email-code, or registration endpoints. |
+| [`skills/axum-passwordless-auth/SKILL.md`](skills/axum-passwordless-auth/SKILL.md) | You add passwordless email code/magic-link login, hashed codes and tokens, persistent sessions, or Turnstile-protected email sending. |
 
 ## Tested versions
 
@@ -39,6 +40,7 @@ selections:
   - skillDir: skills/leptos-axum-auth
   - skillDir: skills/axum-turnstile
   - skillDir: skills/axum-rate-limit
+  - skillDir: skills/axum-passwordless-auth
 ```
 
 ### Skills CLI
@@ -47,6 +49,7 @@ selections:
 npx skills add jonny-bocs/leptos-axum-agent-skills --skill leptos
 npx skills add jonny-bocs/leptos-axum-agent-skills --skill axum
 npx skills add jonny-bocs/leptos-axum-agent-skills --skill leptos-axum-auth
+npx skills add jonny-bocs/leptos-axum-agent-skills --skill axum-passwordless-auth
 ```
 
 ### Manual
@@ -58,6 +61,7 @@ Copy the `skills` folder into the skills directory used by your coding agent. Ea
 - [`examples/axum-health`](examples/axum-health) — minimal Axum server with a loopback bind guard, `/healthz`, graceful shutdown, and an in-process router test.
 - [`examples/axum-cookie-auth`](examples/axum-cookie-auth) — in-memory registration/login/logout with Argon2id, opaque `HttpOnly` session cookies, and a full flow test.
 - [`examples/axum-turnstile`](examples/axum-turnstile) — Axum endpoint that verifies a Cloudflare Turnstile token before continuing, with a local mock-provider test suite for accepted, rejected, wrong-action, and provider-error cases.
+- [`examples/axum-passwordless-auth`](examples/axum-passwordless-auth) — in-memory passwordless email login/registration with code and magic-link flows, hashed codes/tokens, 30-day sessions, Turnstile verification, per-email and per-IP limits, and mock-provider tests.
 - [`examples/leptos-ssr-minimal`](examples/leptos-ssr-minimal) — minimal Leptos SSR + hydration app served by Axum.
 
 Run the checks locally:
@@ -75,7 +79,8 @@ cargo check --manifest-path examples/leptos-ssr-minimal/Cargo.toml \
 
 - CI runs formatting, Clippy, tests, and both SSR and WASM checks for the examples.
 - `scripts/check_skills.py` checks that each skill has valid frontmatter and referenced paths exist.
-- A scheduled weekly maintenance task checks open issues and pull requests, upstream Leptos/Axum releases, makes at most one small useful improvement on a branch, runs the full check suite, and opens a PR. It may squash-merge its own small safe PR after CI passes, but never pushes directly to `main`, force-pushes, deletes the repository, or creates paid resources.
+- The repository is maintained primarily for AI coding agents: concise skills, explicit tested versions, and compiling examples that CI checks.
+- A scheduled daily maintenance task (if there is something useful to publish) checks open issues and pull requests, upstream Leptos/Axum releases, makes at most one small useful improvement on a branch, runs the full check suite, and opens a PR. It may squash-merge its own small safe PR after CI passes, but never pushes directly to `main`, force-pushes, deletes the repository, or creates paid resources.
 - A weekly GitHub Actions workflow runs `cargo update`, verifies the examples, and opens a pull request with dependency updates. A human reviews and merges dependency updates; automation never pushes to `main`.
 
 ## Contributing
