@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 — 2026-12-28
+
+- Added `axum-passwordless-auth` skill: passwordless email code and magic-link login, hashed codes/tokens, short-lived single-use challenges, 30-day sessions, Turnstile verification, enumeration-safe responses, and per-IP/per-email limits.
+- Added `examples/axum-passwordless-auth` with an in-memory Axum router, mock Turnstile Siteverify server, memory mail sink, and flow/rate-limit tests.
+- Changed the scheduled maintenance task to run daily when there is a useful change to publish.
+
 ## 0.3.0 — 2026-12-28
 
 - Added `axum-turnstile` skill and `examples/axum-turnstile` with mock-provider tests for server-side captcha verification.
