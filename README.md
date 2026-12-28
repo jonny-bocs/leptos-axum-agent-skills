@@ -70,7 +70,8 @@ cargo check --manifest-path examples/leptos-ssr-minimal/Cargo.toml \
 
 - CI runs formatting, Clippy, tests, and both SSR and WASM checks for the examples.
 - `scripts/check_skills.py` checks that each skill has valid frontmatter and referenced paths exist.
-- A weekly workflow runs `cargo update`, verifies the examples, and opens a pull request with dependency updates. A human reviews and merges it; automation never pushes to `main`.
+- A scheduled weekly maintenance task checks open issues and pull requests, upstream Leptos/Axum releases, makes at most one small useful improvement on a branch, runs the full check suite, and opens a PR. It may squash-merge its own small safe PR after CI passes, but never pushes directly to `main`, force-pushes, deletes the repository, or creates paid resources.
+- A weekly GitHub Actions workflow runs `cargo update`, verifies the examples, and opens a pull request with dependency updates. A human reviews and merges dependency updates; automation never pushes to `main`.
 
 ## Contributing
 
