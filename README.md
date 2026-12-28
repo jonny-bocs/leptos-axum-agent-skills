@@ -1,0 +1,77 @@
+# Leptos + Axum Agent Skills
+
+Community [Agent Skills](https://agentskills.io/) for building full-stack Rust web apps with **Leptos** (SSR + hydration/WASM) and **Axum** (HTTP API, middleware, testing).
+
+> **Community project.** These skills are not official Leptos or Axum documentation. They are practical checklists written while building a real Rust web application, with working examples kept compiling in CI.
+
+## What is inside
+
+| Skill | Use it when |
+| --- | --- |
+| [`skills/leptos/SKILL.md`](skills/leptos/SKILL.md) | You write or debug Leptos SSR/hydration code, routes, signals, server functions, or feature flags. |
+| [`skills/axum/SKILL.md`](skills/axum/SKILL.md) | You build Axum routers, handlers, middleware, state, graceful shutdown, or loopback HTTP tests. |
+
+## Tested versions
+
+The examples pin the versions they were tested with:
+
+- Rust 1.101, edition 2024
+- Leptos `0.9.0-rc2` (`leptos`, `leptos_axum`, `leptos_meta`)
+- Axum `0.8.x`
+- Tokio `1.x`
+
+Leptos 0.9 is a release candidate and its API can change. The `leptos` skill tells the agent to read the version from `Cargo.toml` / `Cargo.lock` and verify APIs in current docs before writing code.
+
+## Installation
+
+### OpenChamber / OpenCode
+
+Copy `skills/leptos` and `skills/axum` into `~/.config/opencode/skills/`, or install the repository as a skill source:
+
+```text
+source: jonny-bocs/leptos-axum-agent-skills
+selections:
+  - skillDir: skills/leptos
+  - skillDir: skills/axum
+```
+
+### Skills CLI
+
+```bash
+npx skills add jonny-bocs/leptos-axum-agent-skills --skill leptos
+npx skills add jonny-bocs/leptos-axum-agent-skills --skill axum
+```
+
+### Manual
+
+Copy the `skills` folder into the skills directory used by your coding agent. Each skill is a plain Markdown file with YAML frontmatter (`name` and `description`).
+
+## Examples
+
+- [`examples/axum-health`](examples/axum-health) — minimal Axum server with a loopback bind guard, `/healthz`, graceful shutdown, and an in-process router test.
+- [`examples/leptos-ssr-minimal`](examples/leptos-ssr-minimal) — minimal Leptos SSR + hydration app served by Axum.
+
+Run the checks locally:
+
+```bash
+cargo fmt --all --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+cargo check --manifest-path examples/leptos-ssr-minimal/Cargo.toml
+cargo check --manifest-path examples/leptos-ssr-minimal/Cargo.toml \
+  --target wasm32-unknown-unknown --no-default-features --features hydrate
+```
+
+## How this repository is maintained
+
+- CI runs formatting, Clippy, tests, and both SSR and WASM checks for the examples.
+- `scripts/check_skills.py` checks that each skill has valid frontmatter and referenced paths exist.
+- A weekly workflow runs `cargo update`, verifies the examples, and opens a pull request with dependency updates. A human reviews and merges it; automation never pushes to `main`.
+
+## Contributing
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md). Please keep every claim testable, every code sample compiling if possible, and every version reference honest.
+
+## License
+
+MIT — see [`LICENSE`](LICENSE).

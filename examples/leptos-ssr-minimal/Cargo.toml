@@ -1,0 +1,41 @@
+[package]
+name = "leptos-ssr-minimal"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+resolver = "3"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["ssr"]
+hydrate = ["leptos/hydrate", "dep:console_error_panic_hook", "dep:wasm-bindgen"]
+ssr = [
+  "dep:axum",
+  "dep:tokio",
+  "dep:leptos_axum",
+  "leptos/ssr",
+  "leptos_meta/ssr",
+]
+
+[dependencies]
+axum = { version = "0.8.9", optional = true }
+console_error_panic_hook = { version = "0.1.7", optional = true }
+leptos = "=0.9.0-rc2"
+leptos_axum = { version = "=0.9.0-rc2", optional = true }
+leptos_meta = "=0.9.0-rc2"
+tokio = { version = "1.55.0", features = ["macros", "net", "rt-multi-thread", "signal"], optional = true }
+wasm-bindgen = { version = "0.2.131", optional = true }
+
+[package.metadata.leptos]
+site-root = "target/site"
+site-addr = "127.0.0.1:4100"
+reload-port = 4101
+env = "DEV"
+bin-features = ["ssr"]
+bin-default-features = false
+lib-features = ["hydrate"]
+lib-default-features = false

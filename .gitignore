@@ -1,0 +1,7 @@
+target/
+**/target/
+**/dist/
+**/site/
+.env
+*.env
+.DS_Store
