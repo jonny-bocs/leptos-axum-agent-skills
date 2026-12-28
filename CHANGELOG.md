@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 — 2026-12-28
+
+- Added `axum-turnstile` skill and `examples/axum-turnstile` with mock-provider tests for server-side captcha verification.
+- Added `axum-rate-limit` skill covering per-IP, per-email, and global limits, proxy IP trust, and verification.
+- Added GitHub issue forms, a pull request template, and updated maintenance documentation.
+
 ## 0.2.0 — 2026-12-28
 
 - Added `leptos-axum-auth` skill: cookie sessions, Argon2id, SSR/API guards, CSRF notes, and browser checks.

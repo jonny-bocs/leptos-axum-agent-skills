@@ -1,0 +1,37 @@
+name: Feature or skill request
+description: Suggest a new skill, example, or improvement to an existing one.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem should this solve?
+      description: Describe the real task where the current skills or examples are not enough.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed skill or change
+      description: What should the skill teach, or what should the example demonstrate?
+    validations:
+      required: true
+  - type: input
+    id: stack
+    attributes:
+      label: Versions and stack
+      placeholder: "Leptos 0.9.0-rc2, Axum 0.8.9, Rust 1.101, edition 2024"
+  - type: textarea
+    id: verification
+    attributes:
+      label: How can it be verified?
+      description: Tests, compile checks, browser flow, or documentation links.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing skills and issues first.
+          required: true
+        - label: This request contains no secrets or personal data.
+          required: true

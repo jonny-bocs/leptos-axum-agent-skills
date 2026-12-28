@@ -1,0 +1,46 @@
+name: Bug report
+description: Something in a skill, example, or script is wrong or does not compile.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for reporting a problem. Please remove secrets and personal data before submitting."
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the wrong behavior, error message, or inaccurate guidance.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Skill or example
+      placeholder: "skills/leptos/SKILL.md or examples/axum-health"
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions and environment
+      description: Rust version, crate versions from Cargo.lock, OS, browser if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Command or code that reproduces it
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and pull requests.
+          required: true
+        - label: I did not include secrets, tokens, or personal data.
+          required: true

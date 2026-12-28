@@ -11,6 +11,8 @@ Community [Agent Skills](https://agentskills.io/) for building full-stack Rust w
 | [`skills/leptos/SKILL.md`](skills/leptos/SKILL.md) | You write or debug Leptos SSR/hydration code, routes, signals, server functions, or feature flags. |
 | [`skills/axum/SKILL.md`](skills/axum/SKILL.md) | You build Axum routers, handlers, middleware, state, graceful shutdown, or loopback HTTP tests. |
 | [`skills/leptos-axum-auth/SKILL.md`](skills/leptos-axum-auth/SKILL.md) | You add cookie login/sessions, protect SSR pages and API routes, or review auth security. |
+| [`skills/axum-turnstile/SKILL.md`](skills/axum-turnstile/SKILL.md) | You add Cloudflare Turnstile or another server-verified captcha before email, login, or registration. |
+| [`skills/axum-rate-limit/SKILL.md`](skills/axum-rate-limit/SKILL.md) | You add per-IP, per-email, or global limits for login, OTP, email-code, or registration endpoints. |
 
 ## Tested versions
 
@@ -27,7 +29,7 @@ Leptos 0.9 is a release candidate and its API can change. The `leptos` skill tel
 
 ### OpenChamber / OpenCode
 
-Copy `skills/leptos`, `skills/axum`, and `skills/leptos-axum-auth` into `~/.config/opencode/skills/`, or install the repository as a skill source:
+Copy the folders under `skills/` into `~/.config/opencode/skills/`, or install the repository as a skill source:
 
 ```text
 source: jonny-bocs/leptos-axum-agent-skills
@@ -35,6 +37,8 @@ selections:
   - skillDir: skills/leptos
   - skillDir: skills/axum
   - skillDir: skills/leptos-axum-auth
+  - skillDir: skills/axum-turnstile
+  - skillDir: skills/axum-rate-limit
 ```
 
 ### Skills CLI
@@ -53,6 +57,7 @@ Copy the `skills` folder into the skills directory used by your coding agent. Ea
 
 - [`examples/axum-health`](examples/axum-health) — minimal Axum server with a loopback bind guard, `/healthz`, graceful shutdown, and an in-process router test.
 - [`examples/axum-cookie-auth`](examples/axum-cookie-auth) — in-memory registration/login/logout with Argon2id, opaque `HttpOnly` session cookies, and a full flow test.
+- [`examples/axum-turnstile`](examples/axum-turnstile) — Axum endpoint that verifies a Cloudflare Turnstile token before continuing, with a local mock-provider test suite for accepted, rejected, wrong-action, and provider-error cases.
 - [`examples/leptos-ssr-minimal`](examples/leptos-ssr-minimal) — minimal Leptos SSR + hydration app served by Axum.
 
 Run the checks locally:
