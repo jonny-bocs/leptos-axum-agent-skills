@@ -1,0 +1,15 @@
+[package]
+name = "axum-cookie-auth"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+argon2 = "0.5"
+axum = "0.8.9"
+rand = "0.9"
+serde = { version = "1.0.230", features = ["derive"] }
+tokio = { version = "1.55.0", features = ["rt-multi-thread", "macros"] }
+
+[dev-dependencies]
+tower = { version = "0.5.2", features = ["util"] }
