@@ -21,7 +21,7 @@ Use this skill when login and registration should work with an email code or mag
 ## 2. Challenge lifecycle
 
 1. `POST /api/auth/request` receives `{ email, turnstile_token? }`.
-2. Validate/normalize email (`trim().to_lowercase()`), verify Turnstile, and enforce per-IP and per-email rate limits (for example 10 requests per IP per 10 minutes, 60-second resend cooldown, 5 emails per hour per address).
+2. Validate/normalize email (`trim().to_lowercase()`), enforce per-IP and per-email rate limits (for example 10 requests per IP per 10 minutes, 60-second resend cooldown, 5 emails per hour per address), and verify Turnstile. Check the rate limit **before** calling Siteverify so one client cannot generate unbounded outbound provider requests.
 3. Generate a random 6-digit code and a 32-byte random hex link token. Store `code_hash`, `link_token_hash`, `expires_at`, `attempts: 0`, and resend-window counters.
 4. Send the email outside locks and outbound transactions. If the mail provider fails, delete the pending challenge so the user can retry; never leave an unsent code active.
 5. `POST /api/auth/verify` accepts `{ email, code }`: check expiry and attempts, compare hashes, consume the challenge once, then create/find the user and a session.
