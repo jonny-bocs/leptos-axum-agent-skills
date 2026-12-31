@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Enforced the per-IP rate limit before Turnstile Siteverify in `examples/axum-passwordless-auth`, added a regression test, and clarified the order in `axum-passwordless-auth` skill.
+
 ## 0.4.0 — 2026-12-28
 
 - Added `axum-passwordless-auth` skill: passwordless email code and magic-link login, hashed codes/tokens, short-lived single-use challenges, 30-day sessions, Turnstile verification, enumeration-safe responses, and per-IP/per-email limits.

@@ -388,6 +388,22 @@ fn attach_cookie(mut response: Response, cookie: Option<String>) -> Response {
     response
 }
 
+fn check_ip_limit(state: &AppState, headers: &HeaderMap) -> Result<(), ApiError> {
+    let mut inner = lock_state(state)?;
+    let now = Instant::now();
+    let ip = client_ip(headers);
+    let requests = inner.ip_requests.entry(ip).or_default();
+    requests.retain(|sent| now.duration_since(*sent) < IP_WINDOW);
+    if requests.len() >= MAX_IP_REQUESTS {
+        return Err(ApiError::new(
+            StatusCode::TOO_MANY_REQUESTS,
+            "Too many requests, try again later",
+        ));
+    }
+    requests.push(now);
+    Ok(())
+}
+
 async fn verify_turnstile(state: &AppState, token: Option<&str>) -> Result<(), ApiError> {
     if state.turnstile.secret.trim().is_empty() {
         return Err(ApiError::new(
@@ -485,22 +501,14 @@ async fn request_code(
             "Invalid email address",
         ));
     }
+    // Enforce the per-IP budget before calling Siteverify so a single client
+    // cannot trigger unbounded outbound provider requests.
+    check_ip_limit(&state, &headers)?;
     verify_turnstile(&state, req.turnstile_token.as_deref()).await?;
 
     let (code, link) = {
         let mut inner = lock_state(&state)?;
         let now = Instant::now();
-
-        let ip = client_ip(&headers);
-        let requests = inner.ip_requests.entry(ip).or_default();
-        requests.retain(|sent| now.duration_since(*sent) < IP_WINDOW);
-        if requests.len() >= MAX_IP_REQUESTS {
-            return Err(ApiError::new(
-                StatusCode::TOO_MANY_REQUESTS,
-                "Too many requests, try again later",
-            ));
-        }
-        requests.push(now);
 
         if let Some(old) = inner.pending.get(&email) {
             if now.duration_since(old.last_sent_at) < RESEND_COOLDOWN {
@@ -1076,6 +1084,27 @@ mod tests {
             );
         }
         let (status, _) = request_code(&app, "ip-over@example.test", "198.51.100.7").await;
+        assert_eq!(status, StatusCode::TOO_MANY_REQUESTS);
+    }
+
+    #[tokio::test]
+    async fn ip_limit_is_checked_before_turnstile() {
+        let (app, _mail) = setup().await;
+        for index in 0..MAX_IP_REQUESTS {
+            let email = format!("pre{index}@example.test");
+            assert_eq!(
+                request_code(&app, &email, "198.51.100.8").await.0,
+                StatusCode::OK
+            );
+        }
+
+        let (status, _, _) = post_json(
+            &app,
+            "/api/auth/request",
+            json!({"email": "over@example.test"}),
+            "198.51.100.8",
+        )
+        .await;
         assert_eq!(status, StatusCode::TOO_MANY_REQUESTS);
     }
 }
