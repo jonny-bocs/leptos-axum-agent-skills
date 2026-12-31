@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Enforced the per-IP rate limit before Turnstile Siteverify in `examples/axum-passwordless-auth`, added a regression test, and clarified the order in `axum-passwordless-auth` skill.
+- Added `SIGTERM` handling to graceful shutdown in `examples/axum-health` and `examples/leptos-ssr-minimal`, and documented the pattern in the `axum` skill.
 
 ## 0.4.0 — 2026-12-28
 

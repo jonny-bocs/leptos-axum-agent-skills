@@ -44,7 +44,27 @@ Check the `axum` version in `Cargo.toml` / `Cargo.lock` first. In Axum 0.8:
 
 - `/healthz` should return an empty `200 OK` when ready and an empty `503 Service Unavailable` when a dependency is unavailable; do not expose internal error text in the response.
 - Fail fast on invalid configuration before binding the socket.
-- Shut down gracefully on `Ctrl+C` and `SIGTERM`; give in-flight requests a bounded drain.
+- Shut down gracefully on `Ctrl+C` and `SIGTERM`; give in-flight requests a bounded drain. `tokio::signal::ctrl_c()` alone misses `SIGTERM`, which is what systemd/Docker send on stop:
+
+```rust
+#[cfg(unix)]
+async fn shutdown_signal() {
+    use tokio::signal::unix::{SignalKind, signal};
+
+    match signal(SignalKind::terminate()) {
+        Ok(mut terminate) => {
+            tokio::select! {
+                _ = tokio::signal::ctrl_c() => {}
+                _ = terminate.recv() => {}
+            }
+        }
+        Err(_) => {
+            let _ = tokio::signal::ctrl_c().await;
+        }
+    }
+}
+```
+
 - Keep startup logs free of secrets.
 
 ## 6. Testing HTTP handlers
