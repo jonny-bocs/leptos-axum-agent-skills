@@ -14,6 +14,7 @@ Community [Agent Skills](https://agentskills.io/) for building full-stack Rust w
 | [`skills/axum-turnstile/SKILL.md`](skills/axum-turnstile/SKILL.md) | You add Cloudflare Turnstile or another server-verified captcha before email, login, or registration. |
 | [`skills/axum-rate-limit/SKILL.md`](skills/axum-rate-limit/SKILL.md) | You add per-IP, per-email, or global limits for login, OTP, email-code, or registration endpoints. |
 | [`skills/axum-passwordless-auth/SKILL.md`](skills/axum-passwordless-auth/SKILL.md) | You add passwordless email code/magic-link login, hashed codes and tokens, persistent sessions, or Turnstile-protected email sending. |
+| [`skills/surrealdb/SKILL.md`](skills/surrealdb/SKILL.md) | You write SurrealDB v4 schemas, decimal money queries, transactions with idempotency/retry, or LIVE SELECT streams from Rust/Axum. |
 
 ## Tested versions
 
@@ -23,6 +24,7 @@ The examples pin the versions they were tested with:
 - Leptos `0.9.0-rc2` (`leptos`, `leptos_axum`, `leptos_meta`)
 - Axum `0.8.x`
 - Tokio `1.x`
+- SurrealDB `4.1.x` (the `surrealdb` example and schema were checked against server `4.1.5`)
 
 Leptos 0.9 is a release candidate and its API can change. The `leptos` skill tells the agent to read the version from `Cargo.toml` / `Cargo.lock` and verify APIs in current docs before writing code.
 
@@ -41,6 +43,7 @@ selections:
   - skillDir: skills/axum-turnstile
   - skillDir: skills/axum-rate-limit
   - skillDir: skills/axum-passwordless-auth
+  - skillDir: skills/surrealdb
 ```
 
 ### Skills CLI
@@ -50,6 +53,7 @@ npx skills add jonny-bocs/leptos-axum-agent-skills --skill leptos
 npx skills add jonny-bocs/leptos-axum-agent-skills --skill axum
 npx skills add jonny-bocs/leptos-axum-agent-skills --skill leptos-axum-auth
 npx skills add jonny-bocs/leptos-axum-agent-skills --skill axum-passwordless-auth
+npx skills add jonny-bocs/leptos-axum-agent-skills --skill surrealdb
 ```
 
 ### Manual
@@ -62,7 +66,8 @@ Copy the `skills` folder into the skills directory used by your coding agent. Ea
 - [`examples/axum-cookie-auth`](examples/axum-cookie-auth) — in-memory registration/login/logout with Argon2id, opaque `HttpOnly` session cookies, and a full flow test.
 - [`examples/axum-turnstile`](examples/axum-turnstile) — Axum endpoint that verifies a Cloudflare Turnstile token before continuing, with a local mock-provider test suite for accepted, rejected, wrong-action, and provider-error cases.
 - [`examples/axum-passwordless-auth`](examples/axum-passwordless-auth) — in-memory passwordless email login/registration with code and magic-link flows, hashed codes/tokens, 30-day sessions, Turnstile verification, per-email and per-IP limits, and mock-provider tests.
-- [`examples/leptos-ssr-minimal`](examples/leptos-ssr-minimal) — minimal Leptos SSR + hydration app served by Axum.
+- [`examples/axum-surreal-ledger`](examples/axum-surreal-ledger) — Axum money transfer over SurrealDB v4 HTTP JSON-RPC: decimal money bound as `<decimal> $amount`, one transaction with a `UNIQUE` idempotency key, retry on `TransactionConflict`, schema in `schema.surql`, and mock-database tests.
+- [`examples/leptos-ssr-minimal`](examples/leptos-ssr-minimal) — minimal Leptos SSR + hydration app served by Axum, with a keyed `<For>` list.
 
 Run the checks locally:
 
