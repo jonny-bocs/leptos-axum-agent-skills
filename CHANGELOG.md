@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added `surrealdb` skill for SurrealDB v4: decimal money literals and parameters, schemafull tables/indexes, single-transaction transfers with `UNIQUE` idempotency keys and `TransactionConflict` retries, `FOR UPDATE`, and LIVE SELECT notification-queue pitfalls.
+- Added `examples/axum-surreal-ledger` with `schema.surql`, an HTTP JSON-RPC helper, whole-transaction conflict retries, duplicate-key replay, and tests; schema validated with SurrealDB 4.1.5.
+- Extended the `leptos` skill with keyed `<For>` lists and `on_cleanup` for `window_event_listener`; added a keyed list to `examples/leptos-ssr-minimal`.
 - Enforced the per-IP rate limit before Turnstile Siteverify in `examples/axum-passwordless-auth`, added a regression test, and clarified the order in `axum-passwordless-auth` skill.
 - Added `SIGTERM` handling to graceful shutdown in `examples/axum-health` and `examples/leptos-ssr-minimal`, and documented the pattern in the `axum` skill.
 

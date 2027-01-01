@@ -1,3 +1,3 @@
 [workspace]
 resolver = "2"
-members = ["examples/axum-cookie-auth", "examples/axum-health", "examples/axum-passwordless-auth", "examples/axum-turnstile"]
+members = ["examples/axum-cookie-auth", "examples/axum-health", "examples/axum-passwordless-auth", "examples/axum-surreal-ledger", "examples/axum-turnstile"]

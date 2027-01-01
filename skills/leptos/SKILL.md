@@ -34,7 +34,33 @@ Keep server-only dependencies optional and enabled only by `ssr`; keep WASM/brow
 - Prefer `RwSignal::new(...)` / `signal(...)` from `leptos::prelude::*`; derive values with closures or memos instead of recomputing heavy work in the view.
 - Call `.get()`, `.set(...)`, `.update(...)` on signals. For async browser work use `leptos::task::spawn_local` inside `#[cfg(feature = "hydrate")]` code or event handlers.
 - Event handlers use `on:click=move |_| ...`; avoid blocking the browser thread.
+- Render dynamic lists with the keyed `<For>` component so unchanged rows keep their DOM nodes instead of being rebuilt on every update:
+
+```rust
+view! {
+    <ul>
+        <For each=move || items.get() key=|item| item.id let:item>
+            <li>{item.label}</li>
+        </For>
+    </ul>
+}
+```
+
+  Use a stable key (database id), not the array index, or rows will be reused for the wrong item when the list is reordered. `key` must implement `Eq + Hash + SerializableKey` (IDs, strings, numbers).
 - Provide shared state with `provide_context` / `use_context` rather than global mutable statics.
+- Global `window`/`document` listeners added in hydrate code must be removed when the component is cleaned up; otherwise they leak and fire on every navigation:
+
+```rust
+#[cfg(feature = "hydrate")]
+{
+    let handle = window_event_listener_untyped("app:refresh", move |_event| {
+        // update signals here
+    });
+    on_cleanup(move || handle.remove());
+}
+```
+
+  `window_event_listener` / `window_event_listener_untyped` come from the Leptos prelude and return a handle with `.remove()`. Do not call `.forget()` on listeners attached from a component that can unmount.
 
 ## 4. Routing and SSR
 
@@ -74,3 +100,5 @@ For real UI confirmation, run the app and check it with a browser (Playwright): 
 - Mutating state during render instead of inside events/effects.
 - Testing only SSR HTML without checking browser hydration.
 - Treating `cargo check` success as proof that the UI works.
+- Using `.iter().map(...)` for large or reorderable lists instead of keyed `<For>`.
+- Adding `window` listeners without `on_cleanup`, or calling `.forget()` on closures that belong to a component.
