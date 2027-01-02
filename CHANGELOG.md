@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added `SIGTERM` handling to graceful shutdown in `examples/axum-surreal-ledger`, matching the documented Axum shutdown pattern.
 - Added `surrealdb` skill for SurrealDB v4: decimal money literals and parameters, schemafull tables/indexes, single-transaction transfers with `UNIQUE` idempotency keys and `TransactionConflict` retries, `FOR UPDATE`, and LIVE SELECT notification-queue pitfalls.
 - Added `examples/axum-surreal-ledger` with `schema.surql`, an HTTP JSON-RPC helper, whole-transaction conflict retries, duplicate-key replay, and tests; schema validated with SurrealDB 4.1.5.
 - Extended the `leptos` skill with keyed `<For>` lists and `on_cleanup` for `window_event_listener`; added a keyed list to `examples/leptos-ssr-minimal`.
